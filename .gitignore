@@ -26,3 +26,9 @@ webapp/.env
 !skinToneCNN/**
 !undertoneSvm/
 !undertoneSvm/**
+
+# Re-ignore secrets/cache inside allowed folders
+webapp/.env
+webapp/__pycache__/
+**/__pycache__/
+*.pyc
