@@ -1,36 +1,19 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
+# Ignore everything by default
+*
 
-# Virtual environments
-.venv/
-.venv*/
-venv/
-env/
-.conda/
+# Keep directories traversable
+!*/
 
-# Jupyter
-.ipynb_checkpoints/
+# Keep this file
+!.gitignore
 
-# OS/Editor
-.vscode/
-.DS_Store
-Thumbs.db
+# Secrets
+.env
+.env.*
+webapp/.env
 
-# ML artifacts / large binaries
-*.pth
-*.pt
-*.pkl
-*.joblib
-*.h5
-*.onnx
-*.caffemodel
-
-# Kaggle / data cache
-.kaggle/
-
-# Build/test caches
-.pytest_cache/
-.mypy_cache/
+# Keep only these folders
+!skinToneCNN/
+!skinToneCNN/**
+!undertoneSvm/
+!undertoneSvm/**

@@ -1,0 +1,53 @@
+{
+  "config": {
+    "experiment_name": "baseline_large_cheeks_fullft",
+    "model_name": "mobilenet_v3_large",
+    "img_size": 160,
+    "batch_size": 48,
+    "epochs": 40,
+    "warmup_epochs": 5,    
+    "learning_rate": 0.0003,
+    "classifier_hidden": 256,
+    "dropout": 0.25,
+    "label_smoothing": 0.05,
+    "use_cheek_roi": true,
+    "full_fine_tuning": true,
+    "model_path": "ablation_results\\baseline_large_cheeks_fullft.pth",
+    "history_path": "ablation_results\\baseline_large_cheeks_fullft_history.json",
+    "results_path": "ablation_results\\baseline_large_cheeks_fullft_results.json"
+  },
+  "device": "cpu",
+  "total_runtime_seconds": 114487.87,
+  "class_distribution": {
+    "light": 11099,
+    "medium": 17228,
+    "dark": 9190   
+  },
+  "split_sizes": {
+    "train": 26261,
+    "val": 5628,
+    "test": 5628
+  },
+  "best_val_acc": 0.8988983653162758,
+  "best_val_loss": 0.3962769563009998,
+  "test_loss": 0.381335000620722,
+  "test_accuracy": 0.8996090973702914,
+  "confusion_matrix": [
+    [
+      1383,
+      281,
+      1
+    ],
+    [
+      280,
+      2302,
+      3
+    ],
+    [
+      0,
+      0,
+      1378
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n       light       0.83      0.83      0.83      1665\n      medium       0.89      0.89      0.89      2585\n        dark       1.00      1.00      1.00      1378\n\n    accuracy                           0.90      5628\n   macro avg       0.91      0.91      0.91      5628\nweighted avg       0.90      0.90      0.90      5628\n"
+}

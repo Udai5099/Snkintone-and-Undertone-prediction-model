@@ -1,0 +1,106 @@
+[
+  {
+    "stem": "baseline_large_cheeks_fullft",
+    "experiment": "Baseline Large + Cheeks + Full FT",
+    "test_accuracy": 0.8996090973702914,
+    "test_loss": 0.381335000620722,
+    "best_val_acc": 0.8988983653162758,
+    "best_val_loss": 0.3962769563009998,
+    "runtime_seconds": 114487.87,
+    "confusion_matrix": [
+      [
+        1383,
+        281,
+        1
+      ],
+      [
+        280,
+        2302,
+        3
+      ],
+      [
+        0,
+        0,
+        1378
+      ]
+    ]
+  },
+  {
+    "stem": "ablation_large_face_fullft",
+    "experiment": "Large + Full Face + Full FT",
+    "test_accuracy": 0.8888888888888888,
+    "test_loss": 0.4786152772108714,
+    "best_val_acc": 0.8933333333333333,
+    "best_val_loss": 0.48508217811584475,
+    "runtime_seconds": 955.6,
+    "confusion_matrix": [
+      [
+        71,
+        3,
+        1
+      ],
+      [
+        4,
+        63,
+        8
+      ],
+      [
+        0,
+        9,
+        66
+      ]
+    ]
+  },
+  {
+    "stem": "ablation_small_cheeks_fullft",
+    "experiment": "Small + Cheeks + Full FT",
+    "test_accuracy": 0.8836176261549396,
+    "test_loss": 0.37624976587532766,
+    "best_val_acc": 0.8873489694385217,
+    "best_val_loss": 0.3832215603650167,
+    "runtime_seconds": 79411.05,
+    "confusion_matrix": [
+      [
+        1418,
+        244,
+        3
+      ],
+      [
+        403,
+        2177,
+        5
+      ],
+      [
+        0,
+        0,
+        1378
+      ]
+    ]
+  },
+  {
+    "stem": "ablation_large_cheeks_frozen",
+    "experiment": "Large + Cheeks + Frozen",
+    "test_accuracy": 0.8933901918976546,
+    "test_loss": 0.388961798791438,
+    "best_val_acc": 0.8907249466950959,
+    "best_val_loss": 0.39863888770024153,
+    "runtime_seconds": 90189.35,
+    "confusion_matrix": [
+      [
+        1400,
+        265,
+        0
+      ],
+      [
+        328,
+        2253,
+        4
+      ],
+      [
+        1,
+        2,
+        1375
+      ]
+    ]
+  }
+]

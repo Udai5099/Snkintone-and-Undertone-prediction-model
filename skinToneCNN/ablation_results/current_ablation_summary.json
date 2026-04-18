@@ -1,0 +1,26 @@
+[
+  {
+    "experiment": "Baseline Large + Cheeks + Full FT",
+    "metric_type": "Best Validation",
+    "accuracy": 0.8957,
+    "loss": 0.3884
+  },
+  {
+    "experiment": "Large + Full Face + Full FT",
+    "metric_type": "Best Validation",
+    "accuracy": 0.9,
+    "loss": 0.3874
+  },
+  {
+    "experiment": "Small + Cheeks + Full FT",
+    "metric_type": "Final Test",
+    "accuracy": 0.8836,
+    "loss": 0.3762
+  },
+  {
+    "experiment": "Large + Cheeks + Frozen",
+    "metric_type": "Best Validation",
+    "accuracy": 0.8925,
+    "loss": 0.3926
+  }
+]

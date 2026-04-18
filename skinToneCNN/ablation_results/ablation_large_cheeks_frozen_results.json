@@ -1,0 +1,53 @@
+{
+  "config": {
+    "experiment_name": "ablation_large_cheeks_frozen",
+    "model_name": "mobilenet_v3_large",
+    "img_size": 160,
+    "batch_size": 48,
+    "epochs": 40,
+    "warmup_epochs": 5,
+    "learning_rate": 0.0003,
+    "classifier_hidden": 256,
+    "dropout": 0.25,
+    "label_smoothing": 0.05,
+    "use_cheek_roi": true,
+    "full_fine_tuning": false,
+    "model_path": "ablation_results\\ablation_large_cheeks_frozen.pth",
+    "history_path": "ablation_results\\ablation_large_cheeks_frozen_history.json",
+    "results_path": "ablation_results\\ablation_large_cheeks_frozen_results.json"
+  },
+  "device": "cpu",
+  "total_runtime_seconds": 90189.35,
+  "class_distribution": {
+    "light": 11099,
+    "medium": 17228,
+    "dark": 9190
+  },
+  "split_sizes": {
+    "train": 26261,
+    "val": 5628,
+    "test": 5628
+  },
+  "best_val_acc": 0.8907249466950959,
+  "best_val_loss": 0.39863888770024153,
+  "test_loss": 0.388961798791438,
+  "test_accuracy": 0.8933901918976546,
+  "confusion_matrix": [
+    [
+      1400,
+      265,
+      0
+    ],
+    [
+      328,
+      2253,
+      4
+    ],
+    [
+      1,
+      2,
+      1375
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n       light       0.81      0.84      0.82      1665\n      medium       0.89      0.87      0.88      2585\n        dark       1.00      1.00      1.00      1378\n\n    accuracy                           0.89      5628\n   macro avg       0.90      0.90      0.90      5628\nweighted avg       0.89      0.89      0.89      5628\n"
+}

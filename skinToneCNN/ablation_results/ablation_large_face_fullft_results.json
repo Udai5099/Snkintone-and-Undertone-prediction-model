@@ -1,0 +1,81 @@
+{
+  "config": {
+    "experiment_name": "ablation_large_face_fullft",
+    "model_name": "mobilenet_v3_large",
+    "loss_name": "skin_tone_perceptual",
+    "dataset_names": [
+      "usamarana/skin-tone-classification-dataset"
+    ],
+    "img_size": 160,
+    "batch_size": 48,
+    "epochs": 40,
+    "warmup_epochs": 5,
+    "learning_rate": 0.0003,
+    "classifier_hidden": 256,
+    "dropout": 0.25,
+    "label_smoothing": 0.05,
+    "focal_gamma": 2.0,
+    "ordinal_margin_base": 0.2,
+    "ordinal_alpha": 1.0,
+    "ordinal_beta": 0.3,
+    "perceptual_margin_base": 0.2,
+    "perceptual_alpha": 1.0,
+    "perceptual_beta": 0.3,
+    "use_cheek_roi": false,
+    "full_fine_tuning": true,
+    "model_path": "ablation_results\\ablation_large_face_fullft.pth",
+    "history_path": "ablation_results\\ablation_large_face_fullft_history.json",
+    "results_path": "ablation_results\\ablation_large_face_fullft_results.json"
+  },
+  "device": "cpu",
+  "total_runtime_seconds": 955.6,
+  "class_distribution": {
+    "light": 500,
+    "medium": 500,
+    "dark": 500
+  },
+  "split_sizes": {
+    "train": 1050,
+    "val": 225,
+    "test": 225
+  },
+  "best_val_acc": 0.8933333333333333,
+  "best_val_loss": 0.48508217811584475,
+  "test_loss": 0.4786152772108714,
+  "test_accuracy": 0.8888888888888888,
+  "perceptual_margin_matrix": [
+    [
+      0.0,
+      0.507567822933197,
+      1.0
+    ],
+    [
+      0.507567822933197,
+      0.0,
+      0.5002220273017883
+    ],
+    [
+      1.0,
+      0.5002220273017883,
+      0.0
+    ]
+  ],
+  "confusion_matrix": [
+    [
+      71,
+      3,
+      1
+    ],
+    [
+      4,
+      63,
+      8
+    ],
+    [
+      0,
+      9,
+      66
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n       light       0.95      0.95      0.95        75\n      medium       0.84      0.84      0.84        75\n        dark       0.88      0.88      0.88        75\n\n    accuracy                           0.89       225\n   macro avg       0.89      0.89      0.89       225\nweighted avg       0.89      0.89      0.89       225\n"
+}

@@ -1,9 +1,9 @@
-gitimport argparse
+import argparse
+
 import cv2
 import numpy as np
 import torch
 import torch.nn as nn
-
 from PIL import Image
 from torchvision import models, transforms
 
@@ -20,25 +20,42 @@ CONF_THRESHOLD = 0.50
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def build_model(hidden_size=128):
-    model = models.mobilenet_v3_small(weights=None)
+def infer_model_config(checkpoint):
+    state_dict = checkpoint["model_state"]
+    hidden_size = int(checkpoint.get("classifier_hidden", state_dict["classifier.0.weight"].shape[0]))
+    in_features = int(state_dict["classifier.0.weight"].shape[1])
+    model_name = checkpoint.get("model_name")
+
+    if model_name is None:
+        model_name = "mobilenet_v3_small" if in_features <= 576 else "mobilenet_v3_large"
+
+    return model_name, hidden_size
+
+
+def build_model(model_name="mobilenet_v3_large", hidden_size=256):
+    if model_name == "mobilenet_v3_small":
+        model = models.mobilenet_v3_small(weights=None)
+    else:
+        model = models.mobilenet_v3_large(weights=None)
+
     in_features = model.classifier[0].in_features
     model.classifier = nn.Sequential(
         nn.Linear(in_features, hidden_size),
         nn.Hardswish(),
-        nn.Dropout(0.3),
+        nn.Dropout(0.25),
         nn.Linear(hidden_size, 3),
     )
     return model
 
 
-def predict(image_path, prep_method="none"):
+def predict(image_path, prep_method=None):
     checkpoint = torch.load(MODEL_PATH, map_location=DEVICE)
     idx_to_label = checkpoint["idx_to_label"]
     img_size = int(checkpoint["img_size"])
-    hidden_size = int(checkpoint.get("classifier_hidden", 128))
+    model_name, hidden_size = infer_model_config(checkpoint)
+    prep_method = prep_method or checkpoint.get("default_prep", "none")
 
-    model = build_model(hidden_size=hidden_size).to(DEVICE)
+    model = build_model(model_name=model_name, hidden_size=hidden_size).to(DEVICE)
     model.load_state_dict(checkpoint["model_state"])
     model.eval()
 
@@ -96,9 +113,10 @@ if __name__ == "__main__":
     parser.add_argument("--image", default="udai.jpeg")
     parser.add_argument(
         "--prep",
-        default="none",
-        choices=AVAILABLE_PREPROCESSING,
-        help="Preprocessing method",
+        default=None,
+        choices=[None, *AVAILABLE_PREPROCESSING],
+        help="Preprocessing method. Default comes from the checkpoint.",
     )
     args = parser.parse_args()
     predict(args.image, args.prep)
+ 
