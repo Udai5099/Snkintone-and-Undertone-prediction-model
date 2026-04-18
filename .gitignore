@@ -12,7 +12,16 @@
 .env.*
 webapp/.env
 
-# Keep only these folders
+# Keep deployment files
+!requirements.txt
+!Dockerfile
+!Procfile
+!.dockerignore
+!DEPLOY.md
+
+# Keep app/model folders required for deployment
+!webapp/
+!webapp/**
 !skinToneCNN/
 !skinToneCNN/**
 !undertoneSvm/

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Tone Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <p class="subtitle">Upload a clear face photo to get skincare product suggestions.</p>
+
+      <form id="predict-form">
+        <label class="upload" for="image-input">
+          <span>Select Face Image</span>
+          <input id="image-input" name="image" type="file" accept="image/*" required>
+        </label>
+        <button id="analyze-btn" type="submit">Analyze</button>
+      </form>
+
+      <div id="preview-wrap" class="hidden">
+        <img id="preview-image" alt="Selected face preview">
+      </div>
+
+      <p id="status"></p>
+
+      <section id="results" class="results hidden">
+        <article>
+          <h2>Best Product Suggestions</h2>
+          <p class="detected">
+            Based on detected skin tone <strong id="skin-prediction">-</strong> and undertone <strong id="undertone-prediction">-</strong>.
+          </p>
+          <div id="recommendation-text"></div>
+          <p id="recommendation-note" class="note hidden"></p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv312
+.vscode
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.tmp
+*.temp
+webapp/.env
+edge_tmp_profile
